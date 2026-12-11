@@ -19,6 +19,7 @@ const visible=computed(()=>{
  return rows.sort((a,b)=>(b.date||0)-(a.date||0))
 })
 const current=computed(()=>messages.value.find(m=>m.id===selected.value)||visible.value[0]||null)
+const currentDate=computed(()=>new Date(current.value?.date||Date.now()).toLocaleString())
 let toastTimer
 function notify(message){toast.value=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.value='',2600)}
 async function refresh(){
@@ -58,7 +59,6 @@ function onKey(event){
  if(event.key==='Enter'&&current.value)patch(current.value,{unread:false})
 }
 function onlineChange(){online.value=navigator.onLine}
-function formatDate(value){return new Date(value||Date.now()).toLocaleString()}
 onMounted(async()=>{try{await refresh()}catch{notify('Local mailbox storage is unavailable in this browser')}window.addEventListener('keydown',onKey);window.addEventListener('online',onlineChange);window.addEventListener('offline',onlineChange)})
 onUnmounted(()=>{window.removeEventListener('keydown',onKey);window.removeEventListener('online',onlineChange);window.removeEventListener('offline',onlineChange);clearTimeout(toastTimer)})
 </script>
