@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { classify } from '../src/engines/triageEngine.js';
+import { SearchIndex } from '../src/engines/searchIndex.js';
+import { parseMbox, exportMbox } from '../src/engines/mboxParse.js';
+import { parseAddresses } from '../src/engines/addrParse.js';
+import { normalizeSubject } from '../src/engines/threading.js';
+test('triage classifies receipts',()=>assert.equal(classify({subject:'Your order receipt'}).bundle,'receipts'));
+test('search index ranks subject matches',()=>{const i=new SearchIndex();i.add({id:'a',subject:'Flight itinerary',from:'Airline',body:''});i.add({id:'b',subject:'Weekly note',from:'Friend',body:'flight'});assert.equal(i.search('flight')[0].id,'a');});
+test('mbox import/export round trip keeps subject and body',()=>{const imported=parseMbox('From sender@example.com Sat Dec 1\nFrom: sender@example.com\nSubject: Hello\nDate: Sat, 1 Dec 2026 10:00:00 GMT\n\nA message body\n');assert.equal(imported[0].subject,'Hello');assert.match(exportMbox(imported),/A message body/);});
+test('address parser handles display names',()=>assert.deepEqual(parseAddresses('"A Person" <a@example.com>'),[{name:'A Person',address:'a@example.com'}]));
+test('thread subjects normalize reply prefixes',()=>assert.equal(normalizeSubject('Re: Fwd: Hello   World'),'hello world'));
