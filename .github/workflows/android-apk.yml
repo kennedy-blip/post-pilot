@@ -49,7 +49,7 @@ jobs:
           marker = '        release {'
           if marker not in text:
               raise SystemExit('Could not find Android release build type')
-          text = text.replace(marker, marker + '\\n            signingConfig signingConfigs.debug', 1)
+          text = text.replace(marker, marker + chr(10) + '            signingConfig signingConfigs.debug', 1)
           path.write_text(text)
           PY
       - name: Assemble release APK
