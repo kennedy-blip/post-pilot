@@ -1,0 +1,11 @@
+{
+  "name": "PostPilot — Your inbox, in control",
+  "short_name": "PostPilot",
+  "description": "A calmer, offline-first email workspace.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1018",
+  "theme_color": "#10151f",
+  "orientation": "any"
+}
