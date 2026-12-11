@@ -59,6 +59,7 @@ function onKey(event){
 }
 function onlineChange(){online.value=navigator.onLine}
 function formatDate(value){return new Date(value||Date.now()).toLocaleString()}
+function formatDate(value){return new Date(value||Date.now()).toLocaleString()}
 onMounted(async()=>{try{await refresh()}catch{notify('Local mailbox storage is unavailable in this browser')}window.addEventListener('keydown',onKey);window.addEventListener('online',onlineChange);window.addEventListener('offline',onlineChange)})
 onUnmounted(()=>{window.removeEventListener('keydown',onKey);window.removeEventListener('online',onlineChange);window.removeEventListener('offline',onlineChange);clearTimeout(toastTimer)})
 </script>
@@ -89,7 +90,7 @@ onUnmounted(()=>{window.removeEventListener('keydown',onKey);window.removeEventL
   </section>
   <section v-if="current" class="reader">
    <div class="reader-actions"><button @click="archive(current)">Archive <kbd>E</kbd></button><button @click="snooze(current)">Snooze <kbd>S</kbd></button><button @click="toggleStar(current)">{{current.starred?'★ Starred':'☆ Star'}}</button></div>
-   <div class="reader-content"><span class="tag">{{current.bundle}}</span><h2>{{current.subject}}</h2><p class="from">{{current.from}}</p><p class="date">{{new Date(current.date||Date.now()).toLocaleString()}</p><div class="body">{{current.body}}</div><p class="sample-note" v-if="current.demo">This is sample content stored locally. It is not a real email.</p></div>
+   <div class="reader-content"><span class="tag">{{current.bundle}}</span><h2>{{current.subject}}</h2><p class="from">{{current.from}}</p><p class="date">{{formatDate(current.date)}</p><div class="body">{{current.body}}</div><p class="sample-note" v-if="current.demo">This is sample content stored locally. It is not a real email.</p></div>
   </section>
   <div v-else class="reader reader-empty"><h2>Your inbox is clear</h2><p>Select a message to read it.</p></div>
   <div v-if="drawer" class="overlay" @click.self="drawer=''"><section class="drawer"><button class="close" @click="drawer=''">×</button>
