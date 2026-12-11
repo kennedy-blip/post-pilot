@@ -59,7 +59,6 @@ function onKey(event){
 }
 function onlineChange(){online.value=navigator.onLine}
 function formatDate(value){return new Date(value||Date.now()).toLocaleString()}
-function formatDate(value){return new Date(value||Date.now()).toLocaleString()}
 onMounted(async()=>{try{await refresh()}catch{notify('Local mailbox storage is unavailable in this browser')}window.addEventListener('keydown',onKey);window.addEventListener('online',onlineChange);window.addEventListener('offline',onlineChange)})
 onUnmounted(()=>{window.removeEventListener('keydown',onKey);window.removeEventListener('online',onlineChange);window.removeEventListener('offline',onlineChange);clearTimeout(toastTimer)})
 </script>
